@@ -30,7 +30,7 @@ func newContext(canvas js.Value, ca *contextAttributes) (context js.Value, err e
 		}
 		gl = debug.Call("makeDebugContext", gl)
 		return gl, nil
-	} else if gl := canvas.Call("getContext", "experimental-webgl", attrs); gl.Equal(js.Null()) {
+	} else if gl := canvas.Call("getContext", "experimental-webgl", attrs); !gl.Equal(js.Null()) {
 		return gl, nil
 	} else {
 		return js.Value{}, errors.New("Creating a WebGL context has failed.")
